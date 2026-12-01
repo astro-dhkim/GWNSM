@@ -149,12 +149,26 @@
       progress()
     );
     if (!game.claimed) {
+      const checkbox = element("input");
+      checkbox.type = "checkbox";
+      const label = element("label", "claim-check");
+      label.append(checkbox, element("span", "", "물품 수령 확인"));
+
+      const confirm = button("직원확인", "primary", () => {
+        if (!checkbox.checked) return;
+        if (game.claim()) render(true);
+        else updateStatus();
+      });
+      confirm.disabled = true;
+      checkbox.addEventListener("change", () => {
+        confirm.disabled = !checkbox.checked;
+      });
+
+      const controls = element("div", "claim-controls");
+      controls.append(label, confirm);
       card.append(
-        element("p", "lead", "이 화면을 행사 직원에게 보여 주세요. 직원은 기념품을 전달할 때 아래 버튼을 눌러 주세요."),
-        button("직원확인", "primary", () => {
-          if (game.claim()) render(true);
-          else updateStatus();
-        })
+        element("p", "lead", "이 화면을 행사 직원에게 보여 주세요. 직원은 기념품을 전달한 뒤 체크하고 직원확인 버튼을 눌러 주세요."),
+        controls
       );
     }
     card.append(button("처음부터 다시 수사하기", "quiet restart", () => {

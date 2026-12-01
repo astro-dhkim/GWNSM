@@ -48,7 +48,7 @@ button, input { font: inherit; border-radius: .65rem; }
 button { cursor: pointer; font-weight: 800; min-height: 2.85rem; padding: .7rem 1.1rem; border: 1px solid transparent; }
 .primary { background: var(--red); color: #fff; border-color: #f58787; }
 .hero .primary { background: var(--gold); color: #3b1520; border-color: var(--gold); }
-button:hover { filter: brightness(1.12); }
+button:not(:disabled):hover { filter: brightness(1.12); }
 .quiet { background: transparent; color: var(--ivory); border-color: var(--border); }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
 .mission-layout { display: grid; grid-template-columns: minmax(12rem, .34fr) minmax(0, 1fr); gap: 1.15rem; align-items: start; }
@@ -73,6 +73,10 @@ button:hover { filter: brightness(1.12); }
 .success { border-left: 3px solid var(--gold); padding: .55rem .85rem; margin-block: .8rem 1.1rem; }
 .success p { margin: .35rem 0 0; color: var(--muted); }
 .finish { text-align: center; }
+.claim-controls { display: grid; justify-items: center; gap: .5rem; }
+.claim-check { display: inline-flex; align-items: center; gap: .65rem; min-height: 2.75rem; cursor: pointer; }
+.claim-check input { width: 1.2rem; height: 1.2rem; margin: 0; accent-color: var(--gold); }
+.claim-controls button:disabled { opacity: .55; cursor: not-allowed; }
 .finish .progress-card { max-width: 21rem; margin: 0 auto 1.2rem; }
 .finish-icon { font-size: 3rem; color: var(--gold); margin-bottom: .55rem; }
 .restart { display: block; margin: 1rem auto 0; }
