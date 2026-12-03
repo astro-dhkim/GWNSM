@@ -167,7 +167,7 @@
       const controls = element("div", "claim-controls");
       controls.append(label, confirm);
       card.append(
-        element("p", "lead", "이 화면을 행사 직원에게 보여 주세요. 직원은 기념품을 전달한 뒤 체크하고 직원확인 버튼을 눌러 주세요."),
+        element("p", "lead", "1층 안내데스크에서 미션 완료를 확인받고 산타의 선물을 받아요!"),
         controls
       );
     }
